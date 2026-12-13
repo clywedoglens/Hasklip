@@ -32,7 +32,9 @@ processTasks (Config _ dbPath clipsDir reqPath resPath _) ts = do
     return $ dbResults ++ ft
   where
     clipArbeit = [ClipArbeit t i o s e g | (ClipTask t i o s e g _) <- ts]
-    mgmtArbeit = [MgmtArbeit t f | (ManageTask t (DeleteClip f)) <- ts]
+    mgmtArbeit = [MgmtArbeit t (arbeitPath f mg) | (ManageTask t (DeleteClip f mg)) <- ts]
+    arbeitPath f (Just g) = g <> "/" <> f
+    arbeitPath f Nothing  = f
 
 processClipArbeit :: FilePath -> FilePath -> [ClipArbeit] -> IO [ArbeitResult]
 processClipArbeit _ _ []             = return []

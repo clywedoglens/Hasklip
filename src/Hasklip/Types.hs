@@ -77,7 +77,8 @@ data Task
 data ManageOp
     = -- | Delete a clip
         DeleteClip
-            T.Text  -- ^ Clip filepath
+            T.Text          -- ^ Clip filepath
+            (Maybe T.Text)  -- ^ Game
     | -- Delete a tag
         DeleteTag
             T.Text  -- ^ Tag name
@@ -125,7 +126,8 @@ instance FromJSON ManageOp where
         op <- v .: "type" :: Parser T.Text
         case op of
             "deleteClip"    -> DeleteClip
-                <$> v .: "filepath"
+                <$> v .:  "filepath"
+                <*> v .:? "game"
             "deleteTag"     -> DeleteTag
                 <$> v .: "tag"
             "removeClipTags" -> RemoveClipTags

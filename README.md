@@ -70,6 +70,7 @@ Operation types: `deleteClip`, `deleteTag`, `removeClipTags`
    operation:
      type: deleteClip
      filepath: "another_test.webm"
+     game: "game_example"
  - type: manage
    id: manage2
    operation:

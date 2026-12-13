@@ -50,7 +50,7 @@ taskDesc (ManageTask i o)         = "Manage task id " <> i <> (mgmtOpDesc o)
 taskDesc (ListTask i o)           = "List task id " <> i <> (listOpDesc o)
 
 mgmtOpDesc :: ManageOp -> T.Text
-mgmtOpDesc (DeleteClip _)       = " Delete clip"
+mgmtOpDesc (DeleteClip _ _)     = " Delete clip"
 mgmtOpDesc (DeleteTag _)        = " Delete tag"
 mgmtOpDesc (RemoveClipTags _ _) = " Remove clip tags"
 
@@ -80,14 +80,14 @@ partitionDBTasks rs = foldr go ([], [])
         Just (Erfolg _)   -> (t:e, f)
         Just (Fehler _ m) -> (e, (TaskFailure i m):f)
     go t@(ClipTask tid _ _ _ _ _ _) acc        = arbeitResult tid t acc
-    go t@(ManageTask tid (DeleteClip _)) acc   = arbeitResult tid t acc
+    go t@(ManageTask tid (DeleteClip _ _)) acc = arbeitResult tid t acc
     go t (e, f)                                = (t:e, f)
 
 taskToQuery :: Task -> QueryInfo
 taskToQuery (ClipTask tid _ o s e g tgs) = ClipQuery $ ClipFields tid o (e-s) g tgs
 taskToQuery (TagTask tid p tgs)          = TagQuery $ TagFields tid p tgs
 taskToQuery (ManageTask tid o)           = ManageQuery $ case o of
-    (DeleteClip f)        -> DeleteClipFields tid f
+    (DeleteClip f _)      -> DeleteClipFields tid f
     (DeleteTag t)         -> DeleteTagFields tid t
     (RemoveClipTags f ts) -> RemoveClipTagsFields tid f ts
 taskToQuery (ListTask tid o)             = ListQuery $ case o of

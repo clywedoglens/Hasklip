@@ -50,7 +50,7 @@ validateTags :: [T.Text] -> Bool
 validateTags = all nonEmpty
 
 validateManageOp :: ManageOp -> [(T.Text, Bool)]
-validateManageOp (DeleteClip f)       = [("Clip path cannot be empty", nonEmpty f)]
+validateManageOp (DeleteClip f _)     = [("Clip path cannot be empty", nonEmpty f)]
 validateManageOp (DeleteTag tag)      = [("Tag name cannot be empty", nonEmpty tag)]
 validateManageOp (RemoveClipTags f t) = [("Clip path cannot be empty", nonEmpty f)
                                         , ("Tag name cannot be empty", validateTags t)]
